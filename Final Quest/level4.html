@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <title>Level 4</title>
+     <style>
+            body { background-color: #53595e; } 
+            .custom-card { 
+                border-radius: 25px; 
+                box-shadow: 0 15px 35px rgba(54, 53, 53, 0.692); 
+                border: none;
+            }
+            .btn-hover:hover { 
+                transform: translateY(-3px); 
+                transition: 0.3s ease;
+                box-shadow: 0 5px 15px rgba(110, 102, 102, 0.692); 
+            }
+        </style>
+    </head>
+    <body class="d-flex align-items-center justify-content-center vh-100">
+        <div class="card custom-card p-4 text-center" style="width: 22rem;">
+        <span class="badge bg-info text-dark w-25 mx-auto mb-3">Level 4</span>
+        <label class="form-label fw-bold">Hero Name</label>
+        <input type="text" id="heroName" class="form-control mb-2" placeholder="Enter Name">
+        <p id="msg" class="small fw-bold"></p>
+        
+        <button onclick="checkForm()" class="btn btn-success w-100 mb-4">Submit</button>
+
+        <div class="d-flex justify-content-between">
+            <a href="level3.html" class="btn btn-secondary">Back</a>
+            <a href="level5.html" class="btn btn-primary">Next Level</a>
+        </div>
+    </div>
+
+    <script>
+        function checkForm() {
+            let name = document.getElementById('heroName').value;
+            let display = document.getElementById('msg');
+            if(name.trim() === "") {
+                display.innerText = "Error: Input is empty!";
+                display.style.color = "red";
+            } else {
+                display.innerText = "Welcome, " + name + "!";
+                display.style.color = "green";
+            }
+        }
+    </script>
+</body>
+</html>
+

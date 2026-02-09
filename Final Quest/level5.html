@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Level 5</title>
+</head>
+<style>
+    body { background-color: #53595e; } 
+    .custom-card { 
+        border-radius: 25px; 
+        box-shadow: 0 15px 35px rgba(54, 53, 53, 0.692); 
+        border: none;
+    }
+    .btn-hover:hover { 
+        transform: translateY(-3px); 
+        transition: 0.3s ease;
+        box-shadow: 0 5px 15px rgba(110, 102, 102, 0.692); 
+    }
+</style>
+</head>
+<body class="d-flex align-items-center justify-content-center vh-100">
+<div class="card custom-card p-4 text-center" style="width: 22rem;">
+    <span class="badge bg-info text-dark w-25 mx-auto mb-3">Level 5</span>
+        <h3>Coins: <span id="coinVal">0</span></h3>
+        <div class="my-4">
+            <button onclick="update(1)" class="btn btn-outline-success mx-1">+1</button>
+            <button onclick="update(-1)" class="btn btn-outline-danger mx-1">-1</button>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="level4.html" class="btn btn-secondary">Back</a>
+            <a href="level6.html" class="btn btn-primary">Next Level</a>
+        </div>
+    </div>
+
+    <script>
+        let coins = 0;
+        function update(val) {
+            coins += val;
+            if (coins < 0) coins = 0;
+            document.getElementById('coinVal').innerText = coins;
+        }
+    </script>
+</body>
+</html>
